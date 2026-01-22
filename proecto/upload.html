@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cómo subir - Seguridad Web</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Estilos específicos para upload.html: más vivos y animados */
+    :root{
+      --accent:#7c5cff; --accent-2:#4bd3ff; --glass:rgba(255,255,255,0.04);
+    }
+
+    .upload-hero{
+      display:flex;gap:20px;align-items:center;justify-content:space-between;
+      background:linear-gradient(135deg, rgba(124,92,255,0.08), rgba(75,211,255,0.04));
+      padding:28px;border-radius:14px;margin-bottom:20px;box-shadow:0 10px 30px rgba(7,10,20,0.6);
+    }
+    .upload-hero .left{max-width:64%}
+    .upload-hero h1{margin:0 0 8px 0;font-size:1.6rem}
+    .upload-hero p{margin:0;color:var(--muted)}
+
+    .steps{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:18px;
+    }
+    .step{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      border-radius:12px;padding:16px;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,0.03);
+      transition:transform .22s ease, box-shadow .22s ease;
+    }
+    .step:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(124,92,255,0.08)}
+    .step .icon{
+      width:48px;height:48px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#021;margin-bottom:12px;
+      box-shadow:0 8px 20px rgba(124,92,255,0.12);
+    }
+    .step h4{margin:6px 0 8px 0}
+    .progress{
+      height:8px;background:rgba(255,255,255,0.04);border-radius:999px;overflow:hidden;margin-top:12px;
+    }
+    .progress > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:0%;transition:width .9s cubic-bezier(.2,.9,.2,1)}
+    .note{font-size:0.9rem;color:var(--muted);margin-top:10px}
+
+    .upload-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+    .btn{
+      padding:10px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:700;
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#021;text-decoration:none;
+      box-shadow:0 10px 30px rgba(124,92,255,0.12)
+    }
+    .ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--text);font-weight:600}
+
+
+    .modal{
+      position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.98);opacity:0;pointer-events:none;
+      background:var(--card);padding:18px;border-radius:12px;box-shadow:0 30px 80px rgba(2,6,23,0.7);z-index:120;
+      transition:opacity .22s ease, transform .22s ease;
+    }
+    .modal.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+    .modal h3{margin:0 0 8px 0}
+    .modal p{color:var(--muted);margin:0 0 12px 0}
+    .modal .close{background:none;border:1px solid rgba(255,255,255,0.06);padding:8px;border-radius:8px;color:var(--muted);cursor:pointer}
+
+    @media(max-width:720px){
+      .upload-hero{flex-direction:column;align-items:flex-start}
+      .upload-hero .left{max-width:100%}
+    }
+  </style>
+</head>
+<body>
+  <!-- Topbar con botón de menú (mismo comportamiento que en index/video) -->
+  <header class="topbar">
+    <div class="brand">Seguridad Web</div>
+    <button id="menuBtn" class="menu-btn" aria-expanded="false" aria-controls="overlay">☰</button>
+  </header>
+
+  <!-- Overlay del menú (idéntico a las otras páginas) -->
+  <nav id="overlay" class="overlay" aria-hidden="true" aria-label="Menú principal">
+    <button id="closeBtn" class="close-btn" aria-label="Cerrar menú">✕</button>
+
+    <div class="nav-brand">Seguridad Web</div>
+    <ul class="overlay-menu">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="imagenes.html">Imágenes</a></li>
+      <li><a href="videeo.html">Video</a></li>
+      <li><a href="upload.html">Cómo subir</a></li>
+    </ul>
+
+    <div class="overlay-footer">Autor: Fraymer Guzman</div>
+  </nav>
+
+
+  <main class="main">
+    <section class="upload-hero">
+      <div class="left">
+        <h1>Cómo subir esta página a la web</h1>
+        <p class="lead">Guía visual y rápida para publicar tu sitio estático: opciones gratuitas, pasos y recomendaciones de seguridad.</p>
+        <div class="upload-actions" style="margin-top:14px">
+          <a class="btn" href="https://github.com" target="_blank" rel="noopener">GitHub Pages</a>
+          <a class="btn ghost" href="https://www.netlify.com" target="_blank" rel="noopener">Netlify</a>
+          <button id="demoUpload" class="btn ghost">Simular subida</button>
+        </div>
+      </div>
+
+      <div class="right" style="text-align:center;min-width:220px">
+       
+        <svg width="140" height="140" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="g" x1="0" x2="1">
+              <stop offset="0" stop-color="#7c5cff"/>
+              <stop offset="1" stop-color="#4bd3ff"/>
+            </linearGradient>
+          </defs>
+          <rect x="6" y="10" width="52" height="36" rx="4" stroke="url(#g)" stroke-width="1.6" fill="rgba(255,255,255,0.02)"/>
+          <path d="M20 28h24" stroke="url(#g)" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M20 22h24" stroke="url(#g)" stroke-width="1.2" stroke-linecap="round"/>
+          <circle cx="32" cy="44" r="4" fill="url(#g)"/>
+        </svg>
+      </div>
+    </section>
+
+    <section>
+      <h2 style="margin-top:6px">Opciones rápidas</h2>
+      <div class="steps" aria-hidden="false">
+        <div class="step">
+          <div class="icon" aria-hidden="true">GH</div>
+          <h4>GitHub Pages</h4>
+          <p>Crear un repositorio, subir los archivos (index.html, styles.css, assets) y activar Pages en la configuración.</p>
+          <div class="progress" aria-hidden="true"><i style="width:90%"></i></div>
+          <div class="note">Ideal para sitios estáticos y proyectos personales.</div>
+        </div>
+
+        <div class="step">
+          <div class="icon" aria-hidden="true">NT</div>
+          <h4>Netlify / Vercel</h4>
+          <p>Conecta tu repositorio o arrastra la carpeta; despliegue automático y dominio temporal gratuito.</p>
+          <div class="progress" aria-hidden="true"><i style="width:80%"></i></div>
+          <div class="note">Despliegue continuo y funciones extra (redirects, forms).</div>
+        </div>
+
+        <div class="step">
+          <div class="icon" aria-hidden="true">FTP</div>
+          <h4>Hosting + FTP</h4>
+          <p>Contrata un hosting, usa FTP/SFTP o el panel del proveedor para subir archivos; útil para PHP y bases de datos.</p>
+          <div class="progress" aria-hidden="true"><i style="width:60%"></i></div>
+          <div class="note">Mayor control, requiere configuración y mantenimiento.</div>
+        </div>
+      </div>
+
+      <article style="margin-top:20px;background:var(--card);padding:16px;border-radius:12px">
+        <h3>Recomendaciones de seguridad</h3>
+        <ul style="color:var(--muted)">
+          <li>Forzar HTTPS y usar certificados válidos.</li>
+          <li>Habilitar autenticación multifactor para cuentas del repositorio.</li>
+          <li>No subir credenciales ni archivos sensibles; usa variables de entorno.</li>
+          <li>Configurar backups y pruebas de restauración.</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+ 
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <h3>Subida simulada</h3>
+    <p>Se ha simulado la subida. En un despliegue real, conecta tu repositorio o sube los archivos al hosting.</p>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+      <button id="closeModal" class="close">Cerrar</button>
+    </div>
+  </div>
+
+  <footer class="site-footer" style="text-align:center;padding:18px 12px;color:var(--muted);margin-top:28px">
+    <p>Autor: Fraymer Guzman — Exposición sobre Seguridad Web</p>
+  </footer>
+
+
+  <script>
+    (function () {
+
+      const menuBtn = document.getElementById('menuBtn');
+      const overlay = document.getElementById('overlay');
+      const closeBtn = document.getElementById('closeBtn');
+
+      function setMenu(open) {
+        overlay.classList.toggle('open', open);
+        menuBtn.setAttribute('aria-expanded', String(open));
+        overlay.setAttribute('aria-hidden', String(!open));
+        document.body.style.overflow = open ? 'hidden' : '';
+      }
+
+      menuBtn.addEventListener('click', () => {
+        const isOpen = menuBtn.getAttribute('aria-expanded') === 'true';
+        setMenu(!isOpen);
+      });
+      closeBtn.addEventListener('click', () => setMenu(false));
+      overlay.addEventListener('click', (e) => { if (e.target === overlay) setMenu(false); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && overlay.classList.contains('open')) setMenu(false); });
+      overlay.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+      setMenu(false);
+
+
+      const demoBtn = document.getElementById('demoUpload');
+      const modal = document.getElementById('modal');
+      const closeModal = document.getElementById('closeModal');
+
+      demoBtn.addEventListener('click', () => {
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+      });
+      closeModal.addEventListener('click', () => {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+      });
+    })();
+  </script>
+</body>
+</html>

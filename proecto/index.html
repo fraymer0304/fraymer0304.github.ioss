@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title> Seguridad Web</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Seguridad Web</div>
+    <button id="menuBtn" class="menu-btn" aria-expanded="false" aria-controls="overlay">☰</button>
+  </header>
+
+  <nav id="overlay" class="overlay" aria-hidden="true">
+    <button id="closeBtn" class="close-btn" aria-label="Cerrar menú">✕</button>
+    <ul class="overlay-menu">
+      <li><a href="#inicio">Inicio</a></li>
+  
+      <li><a href="videeo.html">Video</a></li>
+      <li><a href="upload.html">Cómo subir</a></li>
+    </ul>
+    <div class="overlay-footer">Autor: Fraymer Guzman</div>
+  </nav>
+
+  <main id="inicio" class="main">
+    <section class="hero">
+      <h1>Seguridad Web y sus niveles</h1>
+      <p class="lead">Confidencialidad, integridad y disponibilidad explicadas con ejemplos visuales.</p>
+      <a class="cta" href="imagenes.html">Ver galería</a>
+    </section>
+
+    <section class="cards">
+      <article><h3>Confidencialidad</h3><p><strong>Protege datos sensibles</strong> La confidencialidad es el principio que asegura que la información solo sea accesible por quienes tienen autorización; aplica tanto a datos almacenados como a datos en tránsito.
+
+
+.</p></article>
+      <article><h3>Integridad</h3><p><strong>Evita modificaciones</strong> La integridad garantiza que los datos sean exactos y no hayan sido alterados sin autorización; se protege con hashing, firmas digitales, controles de acceso y auditoría continua.</p></article>
+      <article><h3>Disponibilidad</h3><p><strong>Mantén servicios</strong> La disponibilidad garantiza que los servicios y datos estén accesibles cuando los usuarios autorizados los necesiten; se logra con redundancia, balanceo de carga, copias de seguridad y mitigación de ataques DDoS.</p></article>
+    </section>
+  </main>
+
+<script>
+const menuBtn = document.getElementById('menuBtn');
+const overlay = document.getElementById('overlay');
+const closeBtn = document.getElementById('closeBtn');
+menuBtn.addEventListener('click', ()=> {
+  const open = menuBtn.getAttribute('aria-expanded') === 'true';
+  menuBtn.setAttribute('aria-expanded', String(!open));
+  overlay.classList.toggle('open');
+  overlay.setAttribute('aria-hidden', String(open));
+});
+closeBtn.addEventListener('click', ()=> menuBtn.click());
+</script>
+</body>
+</html>

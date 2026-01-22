@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Imágenes - Exposición</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Topbar / botón de menú -->
+  <header class="topbar">
+    <div class="brand">Seguridad Web</div>
+    <button id="menuBtn" class="menu-btn" aria-expanded="false" aria-controls="overlay">☰</button>
+  </header>
+
+  <!-- Menú desplegable (overlay) compartido -->
+  <nav id="overlay" class="overlay" aria-hidden="true">
+    <button id="closeBtn" class="close-btn" aria-label="Cerrar menú">✕</button>
+    <div class="nav-brand">Seguridad Web</div>
+    <ul class="overlay-menu">
+      <li><a href="index.html">Inicio</a></li>
+  
+      <li><a href="videeo.html">Video</a></li>
+      <li><a href="upload.html">Cómo subir</a></li>
+    </ul>
+    <div class="overlay-footer">Autor: Fraimer</div>
+  </nav>
+
+  <!-- Contenido principal -->
+  <main class="content gallery">
+    <section class="gallery-hero">
+      <h1>Galería: Seguridad Web</h1>
+      <p class="lead">Diagramas y recursos visuales sobre confidencialidad, integridad y disponibilidad.</p>
+    </section>
+
+    <section class="gallery-grid">
+      <figure>
+        <img src="image.png" alt="Diagrama 1" loading="lazy" />
+        <figcaption>Diagrama de capas</figcaption>
+      </figure>
+
+      <figure>
+        <img src="OSI-International-Organization-Standardization-MODELO.jpg" height="450" width="550" alt="Diagrama 2" loading="lazy" />
+        <figcaption>Modelo OSI y seguridad</figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <footer class="site-footer"><p>Imágenes de ejemplo</p></footer>
+
+
+  <script>
+    (function () {
+      const menuBtn = document.getElementById('menuBtn');
+      const overlay = document.getElementById('overlay');
+      const closeBtn = document.getElementById('closeBtn');
+
+      function toggleMenu(forceState) {
+        const isOpen = overlay.classList.contains('open');
+        const next = typeof forceState === 'boolean' ? forceState : !isOpen;
+        overlay.classList.toggle('open', next);
+        menuBtn.setAttribute('aria-expanded', String(next));
+        overlay.setAttribute('aria-hidden', String(!next));
+      }
+
+      menuBtn.addEventListener('click', () => toggleMenu());
+      closeBtn.addEventListener('click', () => toggleMenu(false));
+
+      // Cerrar con Escape y al hacer click fuera del contenido del menú
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && overlay.classList.contains('open')) toggleMenu(false);
+      });
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) toggleMenu(false);
+      });
+
+      // Cerrar al navegar a otra página (mejor UX)
+      overlay.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => toggleMenu(false));
+      });
+    })();
+  </script>
+</body>
+</html>

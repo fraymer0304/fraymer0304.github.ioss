@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Video - Seguridad Web</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">Seguridad Web</div>
+    <button id="menuBtn" class="menu-btn" aria-expanded="false" aria-controls="overlay">☰</button>
+  </header>
+
+
+  <nav id="overlay" class="overlay" aria-hidden="true" aria-label="Menú principal">
+    <button id="closeBtn" class="close-btn" aria-label="Cerrar menú">✕</button>
+
+    <div class="nav-brand">Seguridad Web</div>
+    <ul class="overlay-menu">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="imagenes.html">Imágenes</a></li>
+      <li><a href="videeo.html">Video</a></li>
+      <li><a href="upload.html">Cómo subir</a></li>
+    </ul>
+
+    <div class="overlay-footer">Autor: Fraymer Guzman</div>
+  </nav>
+
+
+  <main class="main">
+    <section class="hero" id="inicio" style="padding-top:36px;">
+      <h1>Video: Seguridad Web</h1>
+      <p class="lead">Conceptos clave: confidencialidad, integridad y disponibilidad.</p>
+    </section>
+
+    <section class="video-section" style="display:flex;flex-direction:column;align-items:center;gap:18px;padding:24px;">
+      <div class="video-wrapper" style="max-width:960px;width:100%;border-radius:12px;overflow:hidden;box-shadow:0 12px 40px rgba(2,6,23,0.6);background:#000">
+       
+        <video id="mainVideo" controls preload="metadata" poster="poster.jpg" style="width:100%;height:auto;display:block;background:#000">
+          <source src="🔒🌐 Seguridad en Aplicaciones Web Vulnerabilidades Comunes y Cómo Mitigarlas 🌐🔒.mp4" type="video/mp4">
+          <track kind="subtitles" srclang="es" label="Español" src="subtitulos.vtt" default>
+          Tu navegador no soporta la etiqueta <code>video</code>. Descarga el video desde el servidor.
+        </video>
+      </div>
+
+      <div class="desc" style="max-width:960px;width:100%;color:var(--muted);text-align:left;">
+        <h2 style="margin:8px 0 6px 0">Descripción</h2>
+        <p>Este video cubre los pilares de la seguridad web: confidencialidad, integridad y disponibilidad. Incluye ejemplos prácticos y recomendaciones para proteger aplicaciones y datos.</p>
+
+        <h3 style="margin:12px 0 6px 0">Recursos</h3>
+        <ul>
+       
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" style="text-align:center;padding:18px 12px;color:var(--muted);">
+    <p>Autor: Fraimer — Exposición sobre Seguridad Web</p>
+  </footer>
+
+
+  <script>
+    (function () {
+      const menuBtn = document.getElementById('menuBtn');
+      const overlay = document.getElementById('overlay');
+      const closeBtn = document.getElementById('closeBtn');
+
+      function setMenu(open) {
+        overlay.classList.toggle('open', open);
+        menuBtn.setAttribute('aria-expanded', String(open));
+        overlay.setAttribute('aria-hidden', String(!open));
+       
+        document.body.style.overflow = open ? 'hidden' : '';
+      }
+
+      
+      menuBtn.addEventListener('click', () => {
+        const isOpen = menuBtn.getAttribute('aria-expanded') === 'true';
+        setMenu(!isOpen);
+      });
+
+     
+      closeBtn.addEventListener('click', () => setMenu(false));
+
+     
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && overlay.classList.contains('open')) setMenu(false);
+      });
+
+      
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) setMenu(false);
+      });
+
+     
+      overlay.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => setMenu(false));
+      });
+
+     
+      setMenu(false);
+    })();
+  </script>
+</body>
+</html>
